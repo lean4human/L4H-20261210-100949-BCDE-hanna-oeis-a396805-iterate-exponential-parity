@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $n\\ge 1$, prove that the exponential generating function coefficient $a(n)$ of OEIS A396805 is odd if and only if $n$ is odd.",
+      "id": "positive-index-parity",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (Odd (a n) ↔ Odd n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$ and has nonnegative integer coefficients. Its exponential generating function is the formal power series",
+      "id": "formal-series-and-natural-sequence",
+      "lean_fragment": "∀ (A : PowerSeries ℚ) (a : ℕ → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A(0)=0$",
+      "id": "zero-constant-term",
+      "lean_fragment": "constantCoeff A = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=x\\exp\\!\\bigl(A^{\\circ 5}(x)\\bigr).",
+      "id": "fivefold-fixed-point",
+      "lean_fragment": "A = X * (exp ℚ).subst (A.subst (A.subst (A.subst (A.subst (A.subst X)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)=n![x^n]A(x)$.",
+      "id": "factorial-scaled-coefficients",
+      "lean_fragment": "(∀ n : ℕ, (Nat.factorial n : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient sequence is extended by $a(0)=0$ in Lean.",
+      "id": "degree-zero-extension",
+      "lean_fragment": "constantCoeff A = 0 →\n    A = X * (exp ℚ).subst (A.subst (A.subst (A.subst (A.subst (A.subst X))))) →\n    (∀ n : ℕ, (Nat.factorial n : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7ae08c820bab7b4ecfcc781b1f9e1a4e54d9a56",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture for every positive natural index of the normalized rational formal series satisfying the fifth-iterate equation, with factorial-scaled natural coefficients.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396805. Lien-Hung Su recorded the equivalent modulo-two congruence in the 18 November 2026 comment. TrureTuring formalized the conjecture via parity_iterate_five at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna’s first conjecture for A396805 asks whether each positive-index coefficient of this exponential generating series has the parity of its index.",
+      "statement": "For every natural number $n\\ge 1$, prove that the exponential generating function coefficient $a(n)$ of OEIS A396805 is odd if and only if $n$ is odd.",
+      "title": "Hanna’s parity conjecture for OEIS A396805"
+    },
+    "zh": {
+      "contribution": "目标在有理形式幂级数中写出五重复合方程，用阶乘归一化得到自然数系数，并对每个正自然数下标断言系数为奇数当且仅当下标为奇数。",
+      "credit": "Paul D. Hanna 在 OEIS A396805 提出猜想。Lien-Hung Su 于 2026 年 11 月 18 日在条目评论中记录等价的模 2 同余结论。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中以 parity_iterate_five 形式化该猜想。",
+      "motivation": "Paul D. Hanna 在 OEIS A396805 提出的第一条猜想询问该指数生成函数的每个正下标系数是否与下标具有相同奇偶性。",
+      "statement": "证明对每个满足 $n\\ge 1$ 的自然数 $n$，OEIS A396805 的指数生成函数系数 $a(n)$ 为奇数当且仅当 $n$ 为奇数。",
+      "title": "Hanna 关于 OEIS A396805 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100949-BCDE-hanna-oeis-a396805-iterate-exponential-parity",
+  "review_scope": {
+    "boundary_cases": "At degree zero the EGF has zero constant coefficient, hence the coefficient relation with 0! = 1 forces a(0) = 0. The first tested index in the conclusion is n = 1, included by 1 ≤ n.",
+    "correspondence": {
+      "conclusion": "For every natural n with 1 ≤ n, the Lean target asserts Odd (a n) ↔ Odd n. These two implications are equivalent to the source’s parity agreement.",
+      "correspondence": "The zero-normalized formal equation and coefficient relation select the OEIS sequence. In the fixed TrureTuring module, A_equation supplies the normalized series AK 5 and fixed_unique identifies any series meeting the frozen hypotheses with it.",
+      "definitions": "FORMULA defines the exponential generating series with coefficients a(n)/n! and defines the superscript in (1.b) as an iterate. The target represents this as a rational formal power series and five nested substitutions into X.",
+      "hypotheses": "The series has zero constant coefficient and satisfies the displayed fixed-point equation. The natural-valued sequence has rational casts equal to the factorial-scaled coefficients in every degree.",
+      "reviewer": "site-review-1OKVUdq6STzWUnV9Ix4KYZRdPRCp-DACevZjxaJmKPQ",
+      "scope": "The first COMMENTS conjecture alone is the target. The modulo-three and modulo-five assertions on snapshot lines 202 and 204 are separate propositions about the same sequence. Su’s line 206 records the equivalent parity result and later work on those other assertions.",
+      "source_statement": "The first COMMENTS conjecture of OEIS A396805 asks for oddness in both directions at every n at least 1. See snapshot line 200 and FORMULA lines 249 and 253."
+    },
+    "dependencies": "The frozen target uses Mathlib definitions for rational formal power series, substitution, the formal exponential, factorials and natural parity. The existing proof uses the fixed TrureTuring declarations to identify the unique normalized series and prove parity.",
+    "domains": "Lean uses A : PowerSeries ℚ and a : ℕ → ℕ. The coefficient identity has domain ℕ including zero, and the parity conclusion uses all n ≥ 1.",
+    "nonvacuity": "Upstream aK 5 supplies a natural-valued coefficient sequence. AK 5 is its rational formal encoding, A_equation 5 gives both normalized fixed-point hypotheses, and eCoeff_encode supplies the coefficient identity at every index.",
+    "preparer": "site-publication-d7ae08c820bab7b4ecfcc781b1f9e1a4e54d9a56",
+    "reviewer": "site-review-1OKVUdq6STzWUnV9Ix4KYZRdPRCp-DACevZjxaJmKPQ",
+    "source_sha256": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8",
+    "target_digest": "e1cf39ce1a00525cf60319d62ee87d6ed909ad6cea6ac621cbfa2918f90a4193"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396805, COMMENTS, first conjecture, “Conjecture: a(n) is odd iff n is odd for n >= 1.” The defining equation is FORMULA (1.b).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A396805. Lien-Hung Su recorded the congruent-modulo-two conclusion in the entry on 18 November 2026. TrureTuring supplies the full formal proof via parity_iterate_five at revision 1161e97e2525bf5f234321685d4420c8c52f30a4, with A_equation and fixed_unique identifying the same generating series.",
+    "revision": "d7ae08c820bab7b4ecfcc781b1f9e1a4e54d9a56",
+    "sha256": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8"
+  },
+  "source_digest": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8",
+  "sources": {
+    "README.md": {
+      "sha256": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- Hanna's parity conjecture for the exponential generating series of OEIS A396805. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    constantCoeff A = 0 →\n    A = X * (exp ℚ).subst (A.subst (A.subst (A.subst (A.subst (A.subst X))))) →\n    (∀ n : ℕ, (Nat.factorial n : ℚ) * coeff n A = (a n : ℚ)) →\n    ∀ n : ℕ, 1 ≤ n → (Odd (a n) ↔ Odd n)\n",
+    "state": "preparing",
+    "target_digest": "e1cf39ce1a00525cf60319d62ee87d6ed909ad6cea6ac621cbfa2918f90a4193"
+  },
+  "target_id": "proposition"
+}

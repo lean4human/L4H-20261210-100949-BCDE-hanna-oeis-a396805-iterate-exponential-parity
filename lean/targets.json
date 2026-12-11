@@ -24,6 +24,30 @@
           "value": "这条猜想确定了该复合方程所定义的指数生成函数中每个正次数项的系数奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "At degree zero the EGF has zero constant coefficient, hence the coefficient relation with 0! = 1 forces a(0) = 0. The first tested index in the conclusion is n = 1, included by 1 ≤ n.",
+        "correspondence": {
+          "conclusion": "For every natural n with 1 ≤ n, the Lean target asserts Odd (a n) ↔ Odd n. These two implications are equivalent to the source’s parity agreement.",
+          "correspondence": "The zero-normalized formal equation and coefficient relation select the OEIS sequence. In the fixed TrureTuring module, A_equation supplies the normalized series AK 5 and fixed_unique identifies any series meeting the frozen hypotheses with it.",
+          "definitions": "FORMULA defines the exponential generating series with coefficients a(n)/n! and defines the superscript in (1.b) as an iterate. The target represents this as a rational formal power series and five nested substitutions into X.",
+          "hypotheses": "The series has zero constant coefficient and satisfies the displayed fixed-point equation. The natural-valued sequence has rational casts equal to the factorial-scaled coefficients in every degree.",
+          "reviewer": "site-review-1OKVUdq6STzWUnV9Ix4KYZRdPRCp-DACevZjxaJmKPQ",
+          "scope": "The first COMMENTS conjecture alone is the target. The modulo-three and modulo-five assertions on snapshot lines 202 and 204 are separate propositions about the same sequence. Su’s line 206 records the equivalent parity result and later work on those other assertions.",
+          "source_statement": "The first COMMENTS conjecture of OEIS A396805 asks for oddness in both directions at every n at least 1. See snapshot line 200 and FORMULA lines 249 and 253."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions for rational formal power series, substitution, the formal exponential, factorials and natural parity. The existing proof uses the fixed TrureTuring declarations to identify the unique normalized series and prove parity.",
+        "domains": "Lean uses A : PowerSeries ℚ and a : ℕ → ℕ. The coefficient identity has domain ℕ including zero, and the parity conclusion uses all n ≥ 1.",
+        "evidence": {
+          "audit_sha256": "478416e9f3ae1381ecac6d51a5731385e29122c5d6d8fe7144879a707ad81472",
+          "owner_pull_request": 1,
+          "proposal_sha256": "04cf3a52f86534eae15cf06c0fd3651635fed2fab44a86c257047f6cf4bfcdc9"
+        },
+        "nonvacuity": "Upstream aK 5 supplies a natural-valued coefficient sequence. AK 5 is its rational formal encoding, A_equation 5 gives both normalized fixed-point hypotheses, and eCoeff_encode supplies the coefficient identity at every index.",
+        "preparer": "site-publication-d7ae08c820bab7b4ecfcc781b1f9e1a4e54d9a56",
+        "reviewer": "site-review-1OKVUdq6STzWUnV9Ix4KYZRdPRCp-DACevZjxaJmKPQ",
+        "source_sha256": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8",
+        "target_digest": "e1cf39ce1a00525cf60319d62ee87d6ed909ad6cea6ac621cbfa2918f90a4193"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d7ae08c820bab7b4ecfcc781b1f9e1a4e54d9a56",
         "sha256": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1cf39ce1a00525cf60319d62ee87d6ed909ad6cea6ac621cbfa2918f90a4193"
     }
   }

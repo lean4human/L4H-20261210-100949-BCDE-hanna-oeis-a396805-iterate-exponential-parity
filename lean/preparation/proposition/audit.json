@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index 1 is included and degree zero is excluded from the parity assertion. The entry’s first recorded coefficient is a(1) = 1.",
+      "clause": "positive-index-parity",
+      "conclusion": "The Lean biconditional contains both the implication from odd coefficient to odd index and the implication from odd index to odd coefficient, as does the source’s iff.",
+      "definitions": "Odd (a n) concerns the factorial-scaled EGF coefficient a(n), and Odd n concerns the same positive integer index specified in COMMENTS.",
+      "dependencies": "Source snapshot line 200 gives the exact parity assertion. The pinned parity_iterate_five declaration proves its two directions for aK 5 and all n ≥ 1.",
+      "hypotheses": "The outer implications refer to the normalized series, the fifth-iterate equation and the coefficient identity. The only index-specific condition is 1 ≤ n.",
+      "nonvacuity": "AK 5 and aK 5 satisfy the series and coefficient hypotheses and supply a sequence to which the positive-index assertion applies.",
+      "quantifiers": "The source’s “for n >= 1” ranges over every positive integer index. Lean universally quantifies natural n and includes exactly these indices by requiring 1 ≤ n.",
+      "scope_and_credit": "This is the first conjecture attributed to Paul D. Hanna. Lien-Hung Su later recorded the equivalent mod-2 conclusion, and TrureTuring supplies the fixed formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset starts at 1. The natural-valued function includes index zero so that its value can be related to the zero constant coefficient.",
+      "clause": "formal-series-and-natural-sequence",
+      "conclusion": "The ambient rational coefficients permit denominators introduced by n!, while natural-valued a makes the actual EGF coefficient a(n) an integer whose parity is defined.",
+      "definitions": "PowerSeries ℚ is the formal rational series ring used for the EGF, and ℕ → ℕ represents the natural-index sequence of nonnegative integer values.",
+      "dependencies": "OFFSET line 184, FORMULA line 249 and the nonn keyword at line 425 supply the indexing and domain evidence. The Lean variables instantiate these domains using Mathlib.",
+      "hypotheses": "The FORMULA expansion uses a(n)/n! in positive degrees, and the entry is marked nonn. The normalized equation and the coefficient identity then identify the source series within the ambient domain.",
+      "nonvacuity": "The pinned upstream aK is natural-valued and AK encodes its rational casts into a power series, instantiating both of the Lean domains simultaneously.",
+      "quantifiers": "The frozen Lean clause quantifies over rational formal series A and natural-valued sequences a, and subsequent implications narrow these variables to the source’s defining relations.",
+      "scope_and_credit": "The variables model the particular nonnegative sequence in Hanna’s A396805. Fixed-point uniqueness identifies it among rational series with the specified normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the positive-degree series has zero constant term. The EGF coefficient relation then yields a(0) = 0 because 0! equals 1.",
+      "clause": "zero-constant-term",
+      "conclusion": "The frozen target records the zero constant term explicitly, which supplies the normalization used in identifying the unique solution of the composition equation.",
+      "definitions": "For a formal power series, constantCoeff A is its degree-zero coefficient, which is the formal meaning of A(0) in the frozen manuscript.",
+      "dependencies": "The displayed positive-degree EGF in the frozen manuscript gives this condition, and the pinned fixed_unique declaration accepts it for both compared series.",
+      "hypotheses": "The sum in FORMULA starts at n = 1, so its constant term is zero. The leading factor x in (1.b) agrees with this normalization.",
+      "nonvacuity": "The first conjunct of the upstream A_equation 5 certifies that AK 5 has zero constant coefficient, as required by the frozen target.",
+      "quantifiers": "The constant-coefficient condition is imposed once on the series A quantified by the target, before the condition on any positive index n is considered.",
+      "scope_and_credit": "This normalization is implicit in Hanna’s displayed EGF and explicit in the frozen Lean target. It belongs to the series definition used for the parity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner iterate has zero constant term and the right-hand side has a factor X. In degree one it has coefficient 1 from the constant term of the formal exponential.",
+      "clause": "fivefold-fixed-point",
+      "conclusion": "The full Lean right-hand side is X times the formal exponential of the fifth iterate, with equation orientation A = right-hand side as in FORMULA (1.b).",
+      "definitions": "Each A.subst B composes the outer series A with the inner series B, starting here from X. The five nested applications encode the fifth compositional iterate.",
+      "dependencies": "The opening of FORMULA on line 249 defines the iterate convention, and line 253 supplies the defining equation. Mathlib implements the formal operations in Lean.",
+      "hypotheses": "The preceding zero constant coefficient permits the indicated formal substitutions. Formal exponential is the substitution into exp ℚ of the resulting zero-constant iterate.",
+      "nonvacuity": "Upstream A_equation 5 supplies a normalized fixed point of this equation, and fixed_unique 5 identifies all normalized series satisfying the same equation.",
+      "quantifiers": "The equation holds as an identity for the whole series A in the target. The fixed count of five is independent of the quantified coefficient index.",
+      "scope_and_credit": "Hanna’s A396805 fixes the count at five. The cited TrureTuring proof uses the five-iterate specialization of its general construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the factor is one and the ordinary coefficient vanishes. At n = 1 the factor is also one, and every higher degree keeps its own factorial.",
+      "clause": "factorial-scaled-coefficients",
+      "conclusion": "The extracted value n! times the ordinary coefficient is a(n), so the parity conclusion concerns the sequence values displayed by OEIS.",
+      "definitions": "coeff n A is the ordinary coefficient of x^n. Multiplication in ℚ by Nat.factorial n produces the EGF coefficient, compared with the rational cast of a n.",
+      "dependencies": "FORMULA line 249 provides the factorial denominator, and the frozen manuscript also gives the explicit extraction formula. The cited proof uses the upstream eCoeff_encode identity.",
+      "hypotheses": "In the EGF expansion the ordinary coefficient equals a(n) divided by n!, which is nonzero as a denominator over ℚ. The frozen target writes the resulting coefficient equality.",
+      "nonvacuity": "The upstream AK 5 is encode applied to the rational casts of aK 5, and eCoeff_encode gives the required factorial-scaled equality for all indices.",
+      "quantifiers": "The Lean coefficient identity ranges over all natural degrees and identifies a(n) in each degree. The source’s expansion specifies these values at every positive degree.",
+      "scope_and_credit": "The normalization matches Hanna’s EGF convention. The proof uses equality of rational casts to identify the natural coefficient sequences before applying parity_iterate_five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset 1,2 lists 1 as the starting index. The extended value at index zero is assigned by the constant term, and the original sequence begins with index one.",
+      "clause": "degree-zero-extension",
+      "conclusion": "The zero value is determined by the source’s positive-degree expansion and the Lean encoding. The parity claim still ranges over the same positive indices as COMMENTS.",
+      "definitions": "The value a(0) is the natural representative of 0! times the ordinary constant coefficient. At degree zero these factors are one and zero, respectively.",
+      "dependencies": "The frozen original records this Lean convention explicitly. It follows from the frozen constant-coefficient and factorial-scaled coefficient clauses, with 0! = 1.",
+      "hypotheses": "The Lean hypothesis constantCoeff A = 0 and the degree-zero instance of the factorial-scaled coefficient identity together force a(0) = 0 by injectivity of the rational cast.",
+      "nonvacuity": "Upstream aK 5 is defined at degree zero and its encoding satisfies the same coefficient identity and vanishing constant term as the target requires.",
+      "quantifiers": "The coefficient identity holds for every n : ℕ including n = 0. The parity biconditional is restricted separately to natural indices at least one.",
+      "scope_and_credit": "The original OEIS sequence begins at 1. The frozen manuscript attributes the extension at zero to the Lean representation of that same EGF.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04cf3a52f86534eae15cf06c0fd3651635fed2fab44a86c257047f6cf4bfcdc9",
+  "repository": "lean4human/L4H-20261210-100949-BCDE-hanna-oeis-a396805-iterate-exponential-parity",
+  "reviewer_operation": "site-review-1OKVUdq6STzWUnV9Ix4KYZRdPRCp-DACevZjxaJmKPQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the positive-index biconditional and supplies the rational EGF, its vanishing constant term, the fifth compositional iterate, the fixed-point equation and the factorial coefficient extraction. These cover the first OEIS A396805 COMMENTS conjecture at snapshot line 200 and the defining FORMULA lines 249 and 253. The all-degree Lean coefficient relation forces the stated zero extension. A_equation and fixed_unique establish existence and uniqueness of the normalized series used to interpret the conditional target. The other two COMMENTS conjectures, at lines 202 and 204, require distinct congruences and fall outside this target.",
+  "source_digest": "30318ee246cd1d0ac61a8d3f6289fd3da184660a8066c68d0c0f22bb245887f8",
+  "target_id": "proposition"
+}
